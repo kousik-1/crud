@@ -1,0 +1,193 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Backend REST API using Python, connecting to AWS RDS MySQL. Setup includes Signup, Signin, Home, and Edit endpoints.
+
+
+Parameters:
+  DBHost:
+    Type: String
+    Description: Database Host URL
+  DBPort:
+    Type: String
+    Default: "3306"
+  DBName:
+    Type: String
+    Default: "Users"
+  DBUser:
+    Type: String
+    Default: "admin"
+  DBPassword:
+    Type: String
+    NoEcho: true
+  SecretKey:
+    Type: String
+    NoEcho: true
+  AdminEmail:
+    Type: String
+    Default: "admin@nexus.com"
+  AdminPassword:
+    Type: String
+    NoEcho: true
+
+Globals:
+  Function:
+    Timeout: 10
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        DB_HOST: !Ref DBHost
+        DB_PORT: !Ref DBPort
+        DB_NAME: !Ref DBName
+        DB_USER: !Ref DBUser
+        DB_PASSWORD: !Ref DBPassword
+        SECRET_KEY: !Ref SecretKey
+        ADMIN_EMAIL: !Ref AdminEmail
+        ADMIN_PASSWORD: !Ref AdminPassword 
+
+Resources:
+  # API Gateway
+  MyApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+        AllowOrigin: "'*'"
+      Auth:
+        DefaultAuthorizer: MyLambdaTokenAuthorizer
+        AddDefaultAuthorizerToCorsPreflight: false
+        Authorizers:
+          MyLambdaTokenAuthorizer:
+            FunctionPayloadType: TOKEN
+            FunctionArn: !GetAtt AuthorizerFunction.Arn
+
+  # Lambda Functions
+  SignupFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.auth.signup
+      Events:
+        Signup:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /signup
+            Method: post
+            Auth:
+              Authorizer: NONE # Public endpoint
+
+  SigninFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.auth.signin
+      Events:
+        Signin:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /signin
+            Method: post
+            Auth:
+              Authorizer: NONE # Public endpoint
+
+  HomeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.user.home
+      Events:
+        Home:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /home
+            Method: get
+            # Uses Default Authorizer
+
+  EditFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.user.edit_user
+      Events:
+        Edit:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /edit
+            Method: put
+            # Uses Default Authorizer
+
+  AuthorizerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.auth.authorizer
+      Environment:
+        Variables:
+          SECRET_KEY: !Ref SecretKey
+
+  AdminGetUsersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.admin.get_all_users
+      Events:
+        GetUsers:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /admin/users
+            Method: get
+
+  AdminDeleteUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.admin.delete_user
+      Events:
+        DeleteUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /admin/users/{id}
+            Method: delete
+
+  AdminEditUserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.admin.admin_edit_user
+      Events:
+        EditUser:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /admin/users/{id}
+            Method: put
+
+  AdminSigninFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handlers.admin.admin_signin
+      Events:
+        AdminSignin:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApi
+            Path: /admin/signin
+            Method: post
+            Auth:
+              Authorizer: NONE # Public endpoint for login
+
+Outputs:
+  ApiURL:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${MyApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

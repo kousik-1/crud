@@ -1,0 +1,4 @@
+pymysql
+pyjwt
+bcrypt
+requests

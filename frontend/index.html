@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Next Gen Profile Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <main class="app-container">
+        <!-- Auth View -->
+        <section id="auth-view" class="view active">
+            <div class="auth-card glass-panel">
+                <div class="auth-header">
+                    <h1 class="logo">Nexus</h1>
+                    <p class="tagline">Experience the future of identity.</p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="login-form">Sign In</button>
+                    <button class="tab-btn" data-target="signup-form">Sign Up</button>
+                </div>
+
+                <div class="forms-container">
+                    <form id="login-form" class="auth-form active">
+                        <div class="input-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn primary-btn">
+                            <span class="btn-text">Access Dashboard</span>
+                            <div class="loader"></div>
+                        </button>
+                    </form>
+
+                    <form id="signup-form" class="auth-form">
+                        <div class="input-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-mobile">Mobile Number</label>
+                            <input type="tel" id="signup-mobile" placeholder="+1234567890">
+                        </div>
+                        <div class="input-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                        </div>
+                        <button type="submit" class="btn primary-btn">
+                            <span class="btn-text">Create Account</span>
+                            <div class="loader"></div>
+                        </button>
+                    </form>
+                </div>
+                <div
+                    style="margin-top: 20px; text-align: center; border-top: 1px solid var(--glass-border); padding-top: 15px;">
+                    <a href="admin_login.html"
+                        style="color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; opacity: 0.7;">Admin
+                        Access</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view">
+            <nav class="glass-nav">
+                <div class="logo-small">Nexus</div>
+                <button id="logout-btn" class="btn text-btn">Logout</button>
+            </nav>
+
+            <div class="dashboard-content">
+                <div class="welcome-section">
+                    <h2 id="welcome-msg">Welcome back!</h2>
+                    <p>Manage your profile details below.</p>
+                </div>
+
+                <div class="profile-card glass-panel">
+                    <div class="profile-header">
+                        <div class="avatar-placeholder" id="avatar-initials">UN</div>
+                        <div class="profile-info">
+                            <h3 id="display-name">User Name</h3>
+                            <span id="display-email">user@example.com</span>
+                        </div>
+                        <button id="edit-btn" class="btn icon-btn" title="Edit Profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="profile-details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Mobile Number</span>
+                            <span class="detail-value" id="display-mobile">Not set</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Account ID</span>
+                            <span class="detail-value" id="display-id">#</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Modal -->
+            <div id="edit-modal" class="modal-overlay">
+                <div class="modal glass-panel">
+                    <div class="modal-header">
+                        <h3>Edit Profile</h3>
+                        <button id="close-modal" class="close-btn">&times;</button>
+                    </div>
+                    <form id="edit-form">
+                        <div class="input-group">
+                            <label for="edit-name">Full Name</label>
+                            <input type="text" id="edit-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="edit-mobile">Mobile Number</label>
+                            <input type="tel" id="edit-mobile">
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn secondary-btn" id="cancel-edit">Cancel</button>
+                            <button type="submit" class="btn primary-btn">
+                                <span class="btn-text">Save Changes</span>
+                                <div class="loader"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Admin - User Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <main class="app-container">
+        <!-- Admin Dashboard View -->
+        <section id="admin-view" class="view active"
+            style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <nav class="glass-nav" style="max-width: 1000px;">
+                <div class="logo-small">Nexus Admin</div>
+                <button id="logout-btn" class="btn text-btn">Logout</button>
+            </nav>
+
+            <div class="dashboard-content" style="max-width: 1000px;">
+                <div class="welcome-section">
+                    <h2>User Management</h2>
+                    <p>View, edit, and manage all registered users.</p>
+                </div>
+
+                <div class="glass-panel" style="padding: 20px;">
+                    <button id="refresh-btn" class="btn secondary-btn" style="width: auto; margin-bottom: 20px;">
+                        Refresh List
+                    </button>
+
+                    <div class="users-table-container">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Status</th>
+                                    <th>Created At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Users will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Edit Modal -->
+            <div id="admin-edit-modal" class="modal-overlay">
+                <div class="modal glass-panel">
+                    <div class="modal-header">
+                        <h3>Edit User</h3>
+                        <button id="close-admin-edit" class="close-btn">&times;</button>
+                    </div>
+                    <form id="admin-edit-form">
+                        <input type="hidden" id="admin-edit-id">
+                        <div class="input-group">
+                            <label for="admin-edit-name">Full Name</label>
+                            <input type="text" id="admin-edit-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="admin-edit-email">Email</label>
+                            <input type="email" id="admin-edit-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="admin-edit-mobile">Mobile Number</label>
+                            <input type="tel" id="admin-edit-mobile">
+                        </div>
+                        <div class="input-group">
+                            <label for="admin-edit-status">Account Status</label>
+                            <select id="admin-edit-status"
+                                style="width: 100%; padding: 14px; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 12px; color: var(--text-primary);">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn secondary-btn" id="cancel-admin-edit">Cancel</button>
+                            <button type="submit" class="btn primary-btn btn-edit">
+                                <span class="btn-text">Save Changes</span>
+                                <div class="loader"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div id="delete-modal" class="modal-overlay">
+                <div class="modal glass-panel">
+                    <div class="modal-header">
+                        <h3>Confirm Delete</h3>
+                        <button id="close-delete-modal" class="close-btn">&times;</button>
+                    </div>
+                    <p>Are you sure you want to delete this user? This action cannot be undone.</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary-btn" id="cancel-delete">Cancel</button>
+                        <button type="button" class="btn btn-danger" id="confirm-delete-btn">
+                            <span class="btn-text">Delete User</span>
+                            <div class="loader"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

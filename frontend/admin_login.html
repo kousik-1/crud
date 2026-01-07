@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Admin - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific overrides for admin login page */
+        .admin-login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #ff00ff, #7000ff);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <main class="app-container admin-login-container">
+        <div class="auth-card glass-panel">
+            <div class="auth-header">
+                <span class="admin-badge">Admin Portal</span>
+                <h1 class="logo">Nexus</h1>
+                <p class="tagline">Restricted Area. Authorized Personnel Only.</p>
+            </div>
+
+            <form id="admin-login-form">
+                <div class="input-group">
+                    <label for="admin-email">Admin Email</label>
+                    <input type="email" id="admin-email" placeholder="admin@nexus.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn primary-btn"
+                    style="background: linear-gradient(135deg, #ff00ff, #7000ff); color: white;">
+                    <span class="btn-text">Authenticate</span>
+                    <div class="loader"></div>
+                </button>
+            </form>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="index.html"
+                    style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Back to User
+                    Login</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+    <script>
+        // Init Admin Login Page
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('admin-login-form');
+            if (form) {
+                form.addEventListener('submit', handleAdminLogin);
+            }
+        });
+    </script>
+</body>
+
+</html>
